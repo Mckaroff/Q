@@ -15,7 +15,7 @@ const config: QuartzConfig = {
     analytics: {
       provider: "plausible",
     },
-    locale: "en-US",
+    locale: "ru-RU",
     baseUrl: "quartz.jzhao.xyz",
     ignorePatterns: ["private", "templates", ".obsidian"],
     defaultDateType: "modified",
@@ -23,32 +23,32 @@ const config: QuartzConfig = {
       fontOrigin: "googleFonts",
       cdnCaching: true,
       typography: {
-        header: "Schibsted Grotesk",
-        body: "Source Sans Pro",
-        code: "IBM Plex Mono",
+        header: "Inter",
+        body: "IBM Plex Mono",
+        code: "Fira Mono",
       },
       colors: {
         lightMode: {
-          light: "#faf8f8",
-          lightgray: "#e5e5e5",
-          gray: "#b8b8b8",
-          darkgray: "#4e4e4e",
-          dark: "#2b2b2b",
-          secondary: "#284b63",
-          tertiary: "#84a59d",
-          highlight: "rgba(143, 159, 169, 0.15)",
-          textHighlight: "#fff23688",
+          light: "#0d2733",        // Фон страниц (тёмно-бирюзовый)
+          lightgray: "#12343b",    // Карточки, блоки (слегка светлее)
+          gray: "#256370",         // Границы/серый
+          darkgray: "#b3dbe6",     // Светлые подписи, второстепенный текст
+          dark: "#eaf4f6",         // Белый текст/основной текст
+          secondary: "#2ebdba",    // Акцент (кнопки, ссылки)
+          tertiary: "#0d6377",     // Мелкие детали, иконки
+          highlight: "#2e8c8b",    // Подсветка элементов
+          textHighlight: "#1f444b" // Выделение текста
         },
         darkMode: {
-          light: "#161618",
-          lightgray: "#393639",
-          gray: "#646464",
-          darkgray: "#d4d4d4",
-          dark: "#ebebec",
-          secondary: "#7b97aa",
-          tertiary: "#84a59d",
-          highlight: "rgba(143, 159, 169, 0.15)",
-          textHighlight: "#b3aa0288",
+          light: "#0d2733",
+          lightgray: "#12343b",
+          gray: "#256370",
+          darkgray: "#b3dbe6",
+          dark: "#eaf4f6",
+          secondary: "#2ebdba",
+          tertiary: "#0d6377",
+          highlight: "#2e8c8b",
+          textHighlight: "#1f444b"
         },
       },
     },

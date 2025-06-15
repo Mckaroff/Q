@@ -1,3 +1,184 @@
 @use "./base.scss";
 
 // put your custom CSS here!
+
+button.darkmode,
+button.readermode,
+button.search-button,
+p.content-meta,
+nav.breadcrumb-container {
+  display: none !important;
+}
+
+/* Для markdown highlight (например, .highlight, .inline-highlight) */
+.highlight,
+.inline-highlight,
+.inline-code,
+.tag,
+span[data-tag] {
+  background: none !important;        /* Убрать фон */
+  border: 0.7px solid rgba(179, 219, 230, 0.4) !important; /* тонкая, полупрозрачная */ /* Светлая бирюзовая рамка */
+  border-radius: 0.6em !important;
+  color: inherit !important;          /* Оставить обычный цвет текста */
+  padding: 0.10em 0.35em !important;
+  box-shadow: none !important;
+}
+
+/* Для #тегов, если они оформлены отдельным компонентом */
+a.tag, .tag-link, .quartz-tag {
+  background: none !important;
+  border: 0.7px solid rgba(179, 219, 230, 0.4) !important; /* тонкая, полупрозрачная */
+  border-radius: 0.6em !important;
+  color: inherit !important;
+  padding: 0.10em 0.35em !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+
+/* Для кода (оставить только рамку, без заливки) */
+code, .inline-code {
+  background: none !important;
+  border: 0.7px solid rgba(179, 219, 230, 0.4) !important; /* тонкая, полупрозрачная */
+  border-radius: 0.4em !important;
+  color: #eaf4f6 !important; /* светлый текст для читаемости */
+  padding: 0.12em 0.33em !important;
+  font-size: 0.97em;
+}
+
+
+/* Инлайн-код, например quartz/static */
+code, .inline-code {
+  background: none !important;
+  border: 0.7px solid rgba(179, 219, 230, 0.4) !important; /* тонкая, полупрозрачная */
+  border-radius: 0.4em !important;
+  color: #eaf4f6 !important; /* или просто inherit для стандартного цвета */
+  padding: 0.12em 0.33em !important;
+  font-size: 0.98em;
+  box-shadow: none !important;
+}
+
+/* Ссылки как <a class="internal"> (например, Assets), т.е. псевдо-highlight ссылок */
+a.internal {
+  background: none !important;
+  border: 0.7px solid rgba(179, 219, 230, 0.4) !important; /* тонкая, полупрозрачная */
+  border-radius: 0.4em !important;
+  color: inherit !important; /* Не меняет цвет ссылок, если хочешь можешь задать свой */
+  padding: 0.10em 0.35em !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+
+/* Если будут еще выделения с .highlight или .inline-highlight */
+.highlight, .inline-highlight {
+  background: none !important;
+  border: 0.7px solid rgba(179, 219, 230, 0.4) !important; /* тонкая, полупрозрачная */
+  border-radius: 0.4em !important;
+  color: inherit !important;
+  padding: 0.10em 0.35em !important;
+  box-shadow: none !important;
+}
+
+
+/* Скрываем Explorer и fold-иконку */
+.title-button.explorer-toggle,
+.title-button .fold,
+h2:has(> .title-button.explorer-toggle) {
+  display: none !important;
+}
+
+/* Всегда раскрыты все секции меню */
+.explorer-section {
+  display: block !important;
+  height: auto !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Бонус — убираем лишний отступ */
+.sidebar > .title-button {
+  margin-top: 0 !important;
+}
+
+
+/* Отступ сверху у каждой новой папки (explorer-section) */
+.explorer-section {
+  margin-top: 1.3em; /* Можно менять под вкус */
+}
+
+/* Список внутри explorer-section плотнее к заголовку */
+.explorer-section > ul, 
+.explorer-section > ol {
+  margin-top: 0.4em;
+  margin-bottom: 0.2em;
+}
+
+/* Можно добавить чуть меньше отступ у первой папки */
+.explorer-section:first-of-type {
+  margin-top: 0.3em;
+}
+
+
+.explorer-section {
+  margin-top: 1.2em;
+}
+.explorer-title, .title-button {
+  margin-bottom: 1.2em;
+}
+
+/* Кастомная полоса прокрутки для меню */
+.sidebar,
+.sidebar-content,
+.explorer,
+.explorer-sections {
+  scrollbar-width: thin;
+  scrollbar-color: var(--secondary) var(--light); /* Firefox */
+}
+
+/* Для Chrome/Edge/Safari */
+.sidebar::-webkit-scrollbar,
+.sidebar-content::-webkit-scrollbar,
+.explorer::-webkit-scrollbar,
+.explorer-sections::-webkit-scrollbar {
+  width: 8px;
+  background: var(--light);
+}
+
+.sidebar::-webkit-scrollbar-thumb,
+.sidebar-content::-webkit-scrollbar-thumb,
+.explorer::-webkit-scrollbar-thumb,
+.explorer-sections::-webkit-scrollbar-thumb {
+  background: var(--secondary);         /* Ползунок */
+  border-radius: 7px;
+  border: 2px solid var(--light);       /* Тонкая окантовка для читаемости */
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover,
+.sidebar-content::-webkit-scrollbar-thumb:hover,
+.explorer::-webkit-scrollbar-thumb:hover,
+.explorer-sections::-webkit-scrollbar-thumb:hover {
+  background: var(--highlight);         /* Акцент при наведении */
+}
+
+/* лого */
+
+.sidebar::before {
+  content: "";
+  display: block;
+  width: 150px;          /* ширина лого */
+  height: 150px;         /* высота лого */
+  margin: 1.2em 0 0.7em 0; /* Отступы: сверху | справа | снизу | слева (всё слева) */
+  background: url("/images/250х250.png") no-repeat left top / contain;
+}
+
+/* Отступ. */
+
+.page-title, .sidebar > .page-title, .page-title a, .sidebar-content, .explorer-content {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.explorer-content {
+  margin-top: -0.3em !important;
+}
